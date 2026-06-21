@@ -20,7 +20,7 @@ find_package(catkin REQUIRED COMPONENTS
 catkin_package(
  INCLUDE_DIRS include
  LIBRARIES fast_planner
- CATKIN_DEPENDS pathfinding trajectory
+ CATKIN_DEPENDS pathfinding trajectory exploration_utils quadrotor_msgs roscpp std_msgs geometry_msgs cv_bridge
 )
 
 include_directories(
