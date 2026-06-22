@@ -10,6 +10,15 @@ using Eigen::Vector4d;
 
 namespace fast_planner {
 void ExplorationFSM::init(ros::NodeHandle &nh) {
+
+  nh.param("/exploration_manager/is_only_mapping", is_only_mapping_, false);
+  if (is_only_mapping_) {
+    ROS_WARN("[ExplorationManager] Only mapping, no planning will be performed");
+    return;
+  }
+
+
+
   fp_.reset(new FSMParam);
   fd_.reset(new FSMData);
 
@@ -77,6 +86,11 @@ void ExplorationFSM::FSMCallback(const ros::TimerEvent &e) {
     cnt_callback = 0;
   }
   cnt_callback++;
+
+  if (is_only_mapping_) {
+    ROS_WARN("[ExplorationManager] Only mapping, no planning will be performed");
+    return;
+  }
 
   switch (state_) {
   case INIT: {

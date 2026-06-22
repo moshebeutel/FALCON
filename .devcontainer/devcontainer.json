@@ -1,0 +1,61 @@
+{
+    "name": "FALCON Development Environment",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "runArgs": [
+        "--net=host",
+        "--pid=host",
+        "--ipc=host",
+        "--gpus=all",
+        "-e", "DISPLAY=${env:DISPLAY}",
+        "-v", "/tmp/.X11-unix:/tmp/.X11-unix:rw",
+        "--cap-add=SYS_PTRACE",
+            "--cap-add=CAP_PERFMON"
+    ],
+    "mounts": [
+    "source=/usr/lib/linux-tools,target=/usr/lib/linux-tools,type=bind,consistency=cached",
+    "source=/usr/bin,target=/host/bin,type=bind,consistency=cached",
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspace/.devcontainer,type=bind",
+    "source=${localWorkspaceFolder}/falcon_planner,target=/workspace/src/falcon_planner,type=bind",
+    "source=${localWorkspaceFolder}/uav_simulator,target=/workspace/src/uav_simulator,type=bind",
+    "source=${localWorkspaceFolder}/turtlebot3_modifications,target=/workspace/turtlebot3_modifications,type=bind"
+    ],
+    "containerEnv": {
+        "NVIDIA_VISIBLE_DEVICES": "all",
+        "NVIDIA_DRIVER_CAPABILITIES": "all",
+        "QT_X11_NO_MITSHM": "1",
+        "CMAKE_PREFIX_PATH": "/opt/open3d/lib/cmake/Open3D/:/opt/ros/noetic",
+        "ROS_LANG_DISABLE": "gennodejs;geneus;genlisp",
+        "GAZEBO_IP": "127.0.0.1",
+        "IGN_IP": "127.0.0.1",
+        "GAZEBO_MASTER_URI": "http://127.0.0.1:11345"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cpptools-extension-pack",
+                "twxs.cmake",
+                "ms-iot.vscode-ros",
+                "ms-azuretools.vscode-docker",
+                "redhat.vscode-yaml"
+            ],
+            "settings": {
+                "terminal.integrated.profiles.linux": {
+                    "bash": {
+                        "path": "bash"
+                    }
+                },
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+    "remoteUser": "root",
+    "workspaceFolder": "/workspace",
+    "postCreateCommand": "bash -c 'source /opt/ros/noetic/setup.bash && catkin config --init --workspace /workspace && catkin build && source /workspace/devel/setup.bash'",
+    // "postCreateCommand": "bash -c 'chmod +x /workspace/turtlebot3_modifications/setup_camera.sh && ./workspace/turtlebot3_modifications/setup_camera.sh && source /opt/ros/noetic/setup.bash && catkin config --init --workspace /workspace && catkin build && source /workspace/devel/setup.bash'",
+
+    "postStartCommand": "bash -c 'echo \"source /opt/ros/noetic/setup.bash\" >> ~/.bashrc &&  echo \"source /workspace/devel/setup.bash\" >> ~/.bashrc && source ~/.bashrc'"
+}

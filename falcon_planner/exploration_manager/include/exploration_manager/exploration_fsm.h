@@ -59,6 +59,7 @@ private:
   ros::Publisher replan_pub_, bspline_pub_, grid_tour_pub_, uncertainty_pub_;
 
   bool frontier_ready_;
+  bool is_only_mapping_;
 
   ros::Time trajectory_start_time_;
 
